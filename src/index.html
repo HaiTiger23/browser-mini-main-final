@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pinned Browser</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div id="window-controls">
+        <div id="nav-controls">
+            <button id="back-button" title="Back">←</button>
+            <button id="forward-button" title="Forward">→</button>
+            <button id="refresh-button" title="Refresh">↻</button>
+        </div>
+        <div id="address-bar">
+            <input type="text" id="url-input" placeholder="Enter URL here...">
+        </div>
+        <div class="window-buttons">
+            <div class="control-group">
+                <button id="pin-button" title="Toggle Always on Top">
+                    <span class="pin-icon">📍</span>
+                </button>
+                <div class="hover-menu">
+                    <div class="menu-content">
+                        <label>Opacity:</label>
+                        <input type="range" id="opacity-slider" min="30" max="100" value="100" title="Opacity">
+                    </div>
+                </div>
+            </div>
+            <button id="minimize-button" title="Minimize">─</button>
+            <button id="fullscreen-button" title="Toggle Fullscreen">⛶</button>
+            <button id="close-button" title="Close">×</button>
+        </div>
+    </div>
+    <div id="tabs">
+        <button id="new-tab">+</button>
+    </div>
+    <div id="quick-menu">
+        <div id="quick-links">
+            <button class="quick-link" data-url="https://www.youtube.com">YouTube</button>
+            <button class="quick-link" data-url="https://www.facebook.com">Facebook</button>
+            <button class="quick-link" data-url="https://www.tiktok.com">TikTok</button>
+            <button class="quick-link" data-url="https://chat.zalo.me/">Zalo</button>
+        </div>
+        <div id="quick-menu-controls">
+            <button id="add-quick-link">+ Add Link</button>
+            <button id="manage-extensions" title="Manage Extensions">🧩</button>
+        </div>
+    </div>
+    
+    <!-- Extensions Manager Dialog -->
+    <div id="extensions-dialog" class="dialog" style="display: none;">
+        <div class="dialog-header">
+            <h3>Extensions Manager</h3>
+            <button class="close-dialog">×</button>
+        </div>
+        <div class="dialog-content">
+            <div class="extensions-list"></div>
+            <div class="extensions-controls">
+                <button id="install-extension">Install Extension</button>
+                <input type="file" id="extension-file" accept=".crx" style="display: none;">
+            </div>
+        </div>
+    </div>
+    
+    <div id="webviews"></div>
+    <script src="js/browser.js"></script>
+</body>
+</html>

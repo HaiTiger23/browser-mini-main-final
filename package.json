@@ -1,0 +1,47 @@
+{
+  "name": "browser-pin",
+  "version": "2.1.2",
+  "description": "A pinned browser that stays on top of other windows",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build-icon": "npx electron-icon-builder --input=src/assets/icon.png --output=src/assets/"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^39.1.2",
+    "electron-builder": "^24.6.0",
+    "electron-icon-builder": "^2.0.1"
+  },
+  "build": {
+    "appId": "com.browser.pin",
+    "productName": "Bropi",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "main.js",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "src/assets/icons/win/icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "src/assets/icons/mac/icon.icns"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "src/assets/icon.png"
+    }
+  },
+  "dependencies": {
+    "@ghostery/adblocker-electron": "^2.12.5",
+    "cross-fetch": "^4.1.0"
+  }
+}
